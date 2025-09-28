@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3 uid="uid://dvck8h4k8nsdr"]
+
+[ext_resource type="Texture2D" uid="uid://yukej3ft2b4d" path="res://sprite/18afd7ac-3db8-43d5-9b65-1218296bcaa4-removebg-preview.png" id="1_k56u2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gkhr7"]
+font_size = 60
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_k56u2"]
+resource_name = "Restart"
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+	
+func _pressed():
+	get_tree().change_scene_to_file(\"res://node_2D.tscn\")
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
+"
+
+[node name="Restart" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -5.0
+offset_right = 1169.0
+offset_bottom = 656.0
+color = Color(0.47007585, 0.47007585, 0.47007585, 1)
+
+[node name="Label" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 244.0
+offset_top = -7.0
+offset_right = 794.0
+offset_bottom = 265.0
+text = "The ashes of Duty"
+label_settings = SubResource("LabelSettings_gkhr7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/Label"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="18Afd7Ac3Db843d59b651218296Bcaa4RemovebgPreview" type="Sprite2D" parent="ColorRect/Label"]
+position = Vector2(-36.624992, 313.37497)
+scale = Vector2(3.238889, 3.1571858)
+texture = ExtResource("1_k56u2")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 397.0
+offset_top = 302.0
+offset_right = 691.0
+offset_bottom = 455.0
+text = "Play"
+script = SubResource("GDScript_k56u2")
